@@ -1,0 +1,9 @@
+node_modules/
+dist/
+*/dist/
+
+# Local config (secrets)
+.keendocs.json
+
+# Local Claude permissions (per-machine)
+.claude/settings.local.json
