@@ -50,6 +50,7 @@ $cobalt2-border:    #295a7a;   // Borders
 $cobalt2-gutter:    #336d93;   // Gutters, dividers, muted interactive
 $cobalt2-text:      #ffffff;   // Primary text
 $cobalt2-text-sec:  #508aaa;   // Secondary text - muted blue
+$cobalt2-on-accent: #1a1a1a;   // Text on the yellow accent
 
 // Accent and semantic colors
 $cobalt2-accent:        #ffc600;  // Yellow - Cobalt2 signature
@@ -66,83 +67,81 @@ $cobalt2-info:          #9effff;
 $cobalt2-info-hover:    #70e8e8;
 
 // =============================================================================
-// BASE VARIABLES
+// BASE VARIABLES — configure pure-css's variable module ONCE, before anything
+// else loads it (pure-css 2.0: `@use … with`, no more `@import` + global scope).
+// Every later `@use` (base-css-variables below) gets this configured instance,
+// and the derived `!default`s compute from these overrides. Only names pure-css
+// declares `!default` are accepted — pure-css 2.0 renamed accent → primary and
+// *-bg-light → *-bg-subtle; the old text-on-* / surface-* / inverse-bg /
+// focus-ring-color knobs have no counterpart (the focus outline derives from
+// --base-primary-color) and were dropped.
 // =============================================================================
+@use '@keenmate/pure-css/src/scss/variables' with (
+  // Accent (yellow)
+  $base-primary-color: $cobalt2-accent,
+  $base-primary-color-hover: $cobalt2-accent-hover,
+  $base-primary-color-active: $cobalt2-accent-active,
+  $base-primary-bg-subtle: rgba($cobalt2-accent, 0.1),
+  $base-primary-bg-subtle-hover: rgba($cobalt2-accent, 0.15),
 
-// Accent colors (yellow)
-$base-accent-color: $cobalt2-accent;
-$base-accent-color-hover: $cobalt2-accent-hover;
-$base-accent-color-active: $cobalt2-accent-active;
-$base-accent-color-light: rgba($cobalt2-accent, 0.1);
-$base-accent-color-light-hover: rgba($cobalt2-accent, 0.15);
+  // Text colors
+  $base-text-color-1: $cobalt2-text,
+  $base-text-color-2: $cobalt2-text-sec,
+  $base-text-color-3: $cobalt2-gutter,
+  $base-text-color-4: $cobalt2-border,
 
-// Text colors
-$base-text-color-1: $cobalt2-text;
-$base-text-color-2: $cobalt2-text-sec;
-$base-text-color-3: $cobalt2-gutter;
-$base-text-color-4: $cobalt2-border;
-$base-text-color-on-accent: #1a1a1a;
+  // Background colors
+  $base-main-bg: $cobalt2-surface,
+  $base-page-bg: $cobalt2-bg,
+  $base-subtle-bg: $cobalt2-bg-deep,
+  $base-hover-bg: $cobalt2-elevated,
+  $base-active-bg: $cobalt2-border,
+  $base-disabled-bg: $cobalt2-elevated,
+  $base-overlay-bg: rgba(#0d1f2d, 0.75),
+  $base-shadow-color: rgba(0, 0, 0, 0.5),
 
-// Background colors
-$base-main-bg: $cobalt2-surface;
-$base-page-bg: $cobalt2-bg;
-$base-subtle-bg: $cobalt2-bg-deep;
-$base-inverse-bg: #ffffff;
-$base-hover-bg: $cobalt2-elevated;
-$base-active-bg: $cobalt2-border;
-$base-disabled-bg: $cobalt2-elevated;
-$base-overlay-bg: rgba(#0d1f2d, 0.75);
-$base-shadow-color: rgba(0, 0, 0, 0.5);
+  // Border
+  $base-border-color: $cobalt2-border,
 
-// Legacy surface aliases
-$base-surface-1: $base-main-bg;
-$base-surface-2: $base-page-bg;
-$base-surface-3: $cobalt2-border;
-$base-surface-inverse: $base-inverse-bg;
+  // Input fields
+  $base-input-bg: $cobalt2-bg,
+  $base-input-text-color: $cobalt2-text,
+  $base-input-border: 1px solid $cobalt2-border,
+  $base-input-border-hover: 1px solid $cobalt2-gutter,
+  $base-input-border-focus: 1px solid $cobalt2-accent,
+  $base-input-placeholder-color: $cobalt2-text-sec,
 
-// Border
-$base-border-color: $cobalt2-border;
+  // Dropdown/Popover
+  $base-dropdown-bg: $cobalt2-surface,
+  $base-dropdown-border: $cobalt2-border,
+  $base-dropdown-box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5),
 
-// Input fields
-$base-input-bg: $cobalt2-bg;
-$base-input-color: $cobalt2-text;
-$base-input-border: 1px solid $cobalt2-border;
-$base-input-border-hover: 1px solid $cobalt2-gutter;
-$base-input-border-focus: 1px solid $cobalt2-accent;
-$base-input-placeholder-color: $cobalt2-text-sec;
+  // Tooltip
+  $base-tooltip-bg: $cobalt2-elevated,
+  $base-tooltip-text-color: $cobalt2-text,
 
-// Dropdown/Popover
-$base-dropdown-bg: $cobalt2-surface;
-$base-dropdown-border: $cobalt2-border;
-$base-dropdown-box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+  // Contextual colors
+  $base-success-color: $cobalt2-success,
+  $base-success-color-hover: $cobalt2-success-hover,
+  $base-success-bg-subtle: rgba($cobalt2-success, 0.15),
+  $base-danger-color: $cobalt2-danger,
+  $base-danger-color-hover: $cobalt2-danger-hover,
+  $base-danger-bg-subtle: rgba($cobalt2-danger, 0.15),
+  $base-warning-color: $cobalt2-warning,
+  $base-warning-color-hover: $cobalt2-warning-hover,
+  $base-warning-bg-subtle: rgba($cobalt2-warning, 0.15),
+  $base-info-color: $cobalt2-info,
+  $base-info-color-hover: $cobalt2-info-hover,
+  $base-info-bg-subtle: rgba($cobalt2-info, 0.15),
 
-// Tooltip
-$base-tooltip-bg: $cobalt2-elevated;
-$base-tooltip-text-color: $cobalt2-text;
+  // Dark-only theme: drives `color-scheme: dark` inside output-pc-css-variables,
+  // so native scrollbars/controls and light-dark() code follow.
+  $theme-color-scheme: dark
+);
 
-// Contextual colors
-$base-success-color: $cobalt2-success;
-$base-success-color-hover: $cobalt2-success-hover;
-$base-success-bg-light: rgba($cobalt2-success, 0.15);
-$base-text-on-success: #1a1a1a;
-
-$base-danger-color: $cobalt2-danger;
-$base-danger-color-hover: $cobalt2-danger-hover;
-$base-danger-bg-light: rgba($cobalt2-danger, 0.15);
-$base-text-on-danger: #ffffff;
-
-$base-warning-color: $cobalt2-warning;
-$base-warning-color-hover: $cobalt2-warning-hover;
-$base-warning-bg-light: rgba($cobalt2-warning, 0.15);
-$base-text-on-warning: #1a1a1a;
-
-$base-info-color: $cobalt2-info;
-$base-info-color-hover: $cobalt2-info-hover;
-$base-info-bg-light: rgba($cobalt2-info, 0.15);
-$base-text-on-info: #1a1a1a;
-
-// Interactive states
-$base-focus-ring-color: rgba($cobalt2-accent, 0.3);
+// pure-css's emit mixins. They `@use 'variables/index'`, which is the SAME
+// module configured above, so the overrides reach them.
+@use '@keenmate/pure-css/src/scss/base-css-variables' as *;
 
 // =============================================================================
 // APP SHELL — the 13 --pc-* tokens pure-css's shell READS but never DEFINES.
@@ -165,17 +164,6 @@ $sidebar-submenu-active-bg: rgba($cobalt2-accent, 0.2);
 $sidebar-submenu-active-text: $cobalt2-text;
 $footer-bg: $cobalt2-bg-deep;
 $footer-border-color: $cobalt2-border;
-
-// Dark-only theme: drives `color-scheme: dark` inside output-pc-css-variables, so
-// native scrollbars/controls and light-dark() code follow.
-$theme-color-scheme: dark;
-
-// pure-css's emit mixins, which pull `variables/index` with them. @import (not @use)
-// ON PURPOSE — it shares ONE global scope, so every $base-*/$navbar-*/$sidebar-* set
-// above is already defined when pure-css's !default flags run, and is therefore kept.
-// See pure-css CLAUDE.md, "The @import / !default mechanism (important, do not 'fix')",
-// and the usage note at the top of pure-css's _base-css-variables.scss.
-@import '@keenmate/pure-css/src/scss/base-css-variables';
 
 // =============================================================================
 // OUTPUT — the two mixins pure-css ships. No component mixins: they moved to
@@ -207,10 +195,10 @@ $theme-color-scheme: dark;
 // Kept from the pure-admin theme: .pc-sidebar__toggle--active is a pure-css SHELL
 // class, not a pure-admin component.
 .pc-sidebar__toggle--active {
-  color: $base-text-color-on-accent;
+  color: $cobalt2-on-accent;
 
   .pc-sidebar__icon,
   .pc-sidebar__label {
-    color: $base-text-color-on-accent;
+    color: $cobalt2-on-accent;
   }
 }
