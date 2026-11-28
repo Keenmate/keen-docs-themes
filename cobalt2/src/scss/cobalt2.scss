@@ -127,6 +127,10 @@ $cobalt2-info-hover:    #70e8e8;
   $base-danger-color: $cobalt2-danger,
   $base-danger-color-hover: $cobalt2-danger-hover,
   $base-danger-bg-subtle: rgba($cobalt2-danger, 0.15),
+  // pure-css derives on-fill text black-or-white by APCA; Cobalt2's pink (#ff628c) sits near the
+  // tie and the derivation lands on white (low contrast on a filled danger button). Pin it dark,
+  // matching the other light Cobalt2 fills.
+  $base-on-danger-text-color: #1a1a1a,
   $base-warning-color: $cobalt2-warning,
   $base-warning-color-hover: $cobalt2-warning-hover,
   $base-warning-bg-subtle: rgba($cobalt2-warning, 0.15),

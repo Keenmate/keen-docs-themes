@@ -55,7 +55,7 @@
     "scss": "./src/scss/cobalt2.scss"
   },
   "dependencies": {
-    "pure-css": "^1.0.6"
+    "pure-css": "^2.0.0-rc05"
   },
   "manifestVersion": "1.0",
   "keendocs": {
